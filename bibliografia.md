@@ -72,8 +72,6 @@ Kilgarriff, Adam. “Comparing Corpora.” *International Journal of Corpus Ling
 
 Mildenberger, Thoralf. “Assessing Keyness using Permutation Tests.” arXiv:2308.13383 \[cs.CL\], 2023.
 
-Monroe, Burt L., Michael P. Colaresi, and Kevin M. Quinn. “Fightin’ Words: Lexical Feature Selection and Evaluation for Identifying the Content of Political Conflict.” *Political Analysis* 16.4 (2008): 372-403. <https://doi.org/10.1093/pan/mpn018>.
-
 Rayson, Paul, and Roger Garside. “Comparing Corpora Using Frequency Profiling.” In *Proceedings of the Workshop on Comparing Corpora*. Association for Computational Linguistics, 2000, pp. 1-6.
 
 ## B2. Stilometria e Delta
