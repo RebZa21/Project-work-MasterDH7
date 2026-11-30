@@ -7831,7 +7831,7 @@ a.anchor-link {
 <li><strong>Frequenza relativa</strong>: quante volte compare una parola ogni 10.000 parole di testo. Permette di confrontare testi di lunghezza diversa.</li>
 <li><strong>Parola distintiva</strong>: parola molto più frequente in un sottocorpus che nell'altro. Si misura con <strong>G²</strong> (quanto la differenza è affidabile?) e <strong>log2 ratio</strong> (quanto è grande?).</li>
 <li><strong>Bonferroni</strong>: correzione per i test multipli: confrontando migliaia di parole, alcune risulterebbero «significative» per puro caso, quindi la soglia di G² viene alzata.</li>
-<li><strong>Robustezza</strong>: la parola resta distintiva anche togliendo un'opera o un autore, o usando una misura statistica diversa (log-odds, frequenze con pesi uguali per opera)?</li>
+<li><strong>Robustezza</strong>: la parola resta distintiva anche togliendo un'opera o un autore, o contando ogni opera con lo stesso peso?</li>
 <li><strong>AUC</strong>: probabilità che un dramma SD abbia un punteggio più alto di un dramma Klassizismus (0,5 = caso, 1 = separazione perfetta tra SD e Klassizismus).</li>
 </ul>
 </div>
@@ -7853,7 +7853,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -7927,7 +7927,7 @@ Ambiente conforme
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
@@ -7950,7 +7950,7 @@ Ambiente conforme
 <span class="c1"># - distintive.top_n: quante parole distintive guardare per sottocorpus.</span>
 <span class="c1"># - distintive.min_count / min_opere / min_log2: filtri minimi: occorrenze nella classe, numero di opere in cui compare, differenza minima (log2 ratio).</span>
 <span class="c1"># - distintive.quota_opere_nomi: un nome del cast è 'nome proprio' solo se compare al massimo nel 20% delle opere.</span>
-<span class="c1"># - distintive.alfa0: forza del 'prior' dei log-odds. pseudo_pesi_uguali: piccolo numero aggiunto per evitare divisioni per zero.</span>
+<span class="c1"># - distintive.pseudo_pesi_uguali: piccolo numero aggiunto per evitare divisioni per zero.</span>
 <span class="c1"># - distintive.min_occ_autore: occorrenze minime per giudicare il segno dentro un autore. soglia_opere_brevi: sotto 2000 lemmi un'opera è 'breve'.</span>
 <span class="c1"># - distintive.soglia_stabilita: una parola è 'stabile' se resta distintiva in almeno l'80% delle prove.</span>
 
@@ -8064,7 +8064,6 @@ Ambiente conforme
 <span class="s1">  "min_opere": 3,</span>
 <span class="s1">  "min_log2": 0.5,</span>
 <span class="s1">  "quota_opere_nomi": 0.2,</span>
-<span class="s1">  "alfa0": 500,</span>
 <span class="s1">  "pseudo_pesi_uguali": 0.05,</span>
 <span class="s1">  "min_occ_autore": 5,</span>
 <span class="s1">  "soglia_opere_brevi": 2000,</span>
@@ -8175,9 +8174,9 @@ Ambiente conforme
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[32]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>2419</pre>
+<pre>2403</pre>
 </div>
 </div>
 </div>
@@ -8213,7 +8212,7 @@ Ambiente conforme
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -8302,6 +8301,14 @@ Ambiente conforme
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>/Users/rebeccazani/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Fuse in un'unica opera: schiller-wallensteins-lager, schiller-die-piccolomini, schiller-wallensteins-tod &gt; schiller-wallenstein
 
@@ -8329,7 +8336,7 @@ Ambiente conforme
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
@@ -8662,7 +8669,7 @@ Opere nell'analisi: 39 {'SD': 20, 'Klassizismus': 19}
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Collocazioni: parole subito PRIMA e subito DOPO una parola cercata, per classe.</span>
@@ -8733,7 +8740,7 @@ Klassizismus: 490 occorrenze
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">classi</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"SD"</span><span class="p">,</span> <span class="s2">"Klassizismus"</span><span class="p">]</span>
@@ -8792,7 +8799,7 @@ Vocabolario: 33,579 lemmi
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[36]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9069,7 +9076,7 @@ La soglia di <strong>Bonferroni</strong> compensa alzando l'asticella: invece di
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">xlogy</span>
@@ -9162,7 +9169,7 @@ Parole distintive SD:
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9755,7 +9762,7 @@ Parole distintive SD:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Tabella delle parole distintive della Klassizismus.</span>
@@ -9782,7 +9789,7 @@ Parole distintive SD:
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[38]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10386,7 +10393,7 @@ Parole distintive SD:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Colore di ogni classe: rosso SD, blu Klassizismus</span>
@@ -10455,75 +10462,6 @@ Parole distintive SD:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18b75839">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5b.-Seconda-misura:-log-odds-con-prior-informativo">5b. Seconda misura: log-odds con prior informativo<a class="anchor-link" href="#5b.-Seconda-misura:-log-odds-con-prior-informativo">¶</a></h3><p>G² può essere ingannato dalle parole rare (poche occorrenze possono produrre una differenza apparente solo per caso) e dalle parole molto frequenti (anche una differenza piccola diventa "significativa"). Come controllo usiamo una seconda misura, i <strong>log-odds con prior informativo</strong> (Monroe, Colaresi e Quinn 2008).</p>
-<p><strong>Come funziona.</strong> A ogni parola si aggiungono alcune occorrenze "finte", uguali per i due sottocorpora e proporzionali alla frequenza della parola. Per le parole rare questo riduce molto la differenza; per le parole frequenti quasi per nulla.</p>
-<p><strong>Come si legge.</strong> Ogni parola riceve un punteggio <em>z</em>: positivo = più frequente nello SD, negativo = più frequente nel Klassizismus. Più è lontano da zero, più la differenza è affidabile (|z| &gt; 4,8 circa corrisponde alla soglia di Bonferroni).</p>
-<p><strong>A cosa serve.</strong> Se una parola è distintiva sia per G² sia per <em>z</em>, il risultato non dipende dalla misura scelta.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bcd48d0a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">ALFA0</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"distintive"</span><span class="p">][</span><span class="s2">"alfa0"</span><span class="p">]</span>            <span class="c1"># forza del prior</span>
-<span class="n">Z_SOGLIA</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">G2_BONF</span><span class="p">))</span>            <span class="c1"># circa 4,8</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">z_log_odds</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span><span class="p">,</span> <span class="n">alfa0</span><span class="o">=</span><span class="n">ALFA0</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""z dei log-odds con prior informativo (Monroe, Colaresi e Quinn 2008).</span>
-<span class="sd">    Positivo = più frequente in SD, negativo = in Klassizismus."""</span>
-    <span class="n">s</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-    <span class="n">alfa</span> <span class="o">=</span> <span class="n">alfa0</span> <span class="o">*</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n1</span> <span class="o">+</span> <span class="n">n2</span><span class="p">)</span>        <span class="c1"># prior proporzionale alla frequenza complessiva</span>
-    <span class="n">lo_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="n">s</span> <span class="o">+</span> <span class="n">alfa</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n1</span> <span class="o">+</span> <span class="n">alfa0</span> <span class="o">-</span> <span class="n">s</span> <span class="o">-</span> <span class="n">alfa</span><span class="p">))</span>
-    <span class="n">lo_2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">((</span><span class="n">k</span> <span class="o">+</span> <span class="n">alfa</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n2</span> <span class="o">+</span> <span class="n">alfa0</span> <span class="o">-</span> <span class="n">k</span> <span class="o">-</span> <span class="n">alfa</span><span class="p">))</span>
-    <span class="k">return</span> <span class="p">(</span><span class="n">lo_1</span> <span class="o">-</span> <span class="n">lo_2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">alfa</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="n">alfa</span><span class="p">))</span>
-
-
-<span class="n">freq</span><span class="p">[</span><span class="s2">"z_logodds"</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_log_odds</span><span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="s2">"conteggio_SD"</span><span class="p">],</span> <span class="n">freq</span><span class="p">[</span><span class="s2">"conteggio_Klassizismus"</span><span class="p">],</span> <span class="n">n_sd</span><span class="p">,</span> <span class="n">n_k</span><span class="p">)</span>
-
-<span class="c1"># Controllo incrociato: le parole in cima per G² lo sono anche per log-odds?</span>
-<span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">tab</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"SD"</span><span class="p">,</span> <span class="n">distintive_SD</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Klassizismus"</span><span class="p">,</span> <span class="n">distintive_K</span><span class="p">)]:</span>
-    <span class="n">segno</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="s2">"SD"</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
-    <span class="n">ammesse</span> <span class="o">=</span> <span class="n">freq</span><span class="p">[(</span><span class="n">freq</span><span class="p">[</span><span class="sa">f</span><span class="s2">"conteggio_</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">MIN_COUNT</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="sa">f</span><span class="s2">"opere_</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">MIN_OPERE</span><span class="p">)]</span>
-    <span class="n">top_z</span> <span class="o">=</span> <span class="nb">set</span><span class="p">((</span><span class="n">segno</span> <span class="o">*</span> <span class="n">ammesse</span><span class="p">[</span><span class="s2">"z_logodds"</span><span class="p">])</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tab</span><span class="p">))</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">top_z</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tab</span><span class="p">)</span><span class="si">}</span><span class="s2"> parole sono in cima per G² e anche per log-odds"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"   solo G²:      "</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">-</span> <span class="n">top_z</span><span class="p">))</span> <span class="ow">or</span> <span class="s2">"nessuna"</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"   solo log-odds:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">top_z</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">index</span><span class="p">)))</span> <span class="ow">or</span> <span class="s2">"nessuna"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>SD: 36/50 parole sono in cima per G² e anche per log-odds
-   solo G²:       adieu, arbeiten, dukat, familie, frauenzimmer, hofmeister, komödie, mama, mädel, papa, sapperment, stund, verlieben, wetter
-   solo log-odds: abend, beten, bitten, geben, gedanke, gewiss, haar, küssen, lassen, stecken, tot, vater, verzeihen, weinen
-Klassizismus: 42/50 parole sono in cima per G² e anche per log-odds
-   solo G²:       feldherr, fürstin, geschick, gleich, hold, jungfrau, senden, stets
-   solo log-odds: erscheinen, fassen, freund, heilig, kraft, retten, wille, zeigen
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79658dee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -10540,7 +10478,7 @@ Klassizismus: 42/50 parole sono in cima per G² e anche per log-odds
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 'candidate' = elenco unico delle parole da controllare: le distintive dello SD seguite da quelle della Klassizismus.</span>
@@ -10551,7 +10489,7 @@ Klassizismus: 42/50 parole sono in cima per G² e anche per log-odds
 <span class="n">segno_atteso</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">distintive_SD</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">distintive_K</span><span class="p">))</span>   <span class="c1"># +1 = SD, -1 = Klassizismus</span>
 
 
-<span class="n">controlli</span> <span class="o">=</span> <span class="n">freq</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">candidate</span><span class="p">,</span> <span class="p">[</span><span class="s2">"G2"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">,</span> <span class="s2">"z_logodds"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">controlli</span> <span class="o">=</span> <span class="n">freq</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">candidate</span><span class="p">,</span> <span class="p">[</span><span class="s2">"G2"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">controlli</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"classe"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">segno_atteso</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"SD"</span><span class="p">,</span> <span class="s2">"Klassizismus"</span><span class="p">))</span>
 <span class="c1"># Colonna vero/falso: G² supera la soglia di Bonferroni?</span>
 <span class="n">controlli</span><span class="p">[</span><span class="s2">"G2 &gt; Bonferroni"</span><span class="p">]</span> <span class="o">=</span> <span class="n">controlli</span><span class="p">[</span><span class="s2">"G2"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">G2_BONF</span>
@@ -10597,7 +10535,7 @@ Klassizismus: 42/50 parole sono in cima per G² e anche per log-odds
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">mannwhitneyu</span>
@@ -10674,7 +10612,7 @@ Klassizismus: 50/50 sopra Bonferroni, 40/50 reggono per opera, 50/50 concordano 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [43]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mostra_per_opera</span><span class="p">(</span><span class="n">parole</span><span class="p">):</span>
@@ -10739,7 +10677,7 @@ Klassizismus: 50/50 sopra Bonferroni, 40/50 reggono per opera, 50/50 concordano 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [44]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">MIN_OCC_AUTORE</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"distintive"</span><span class="p">][</span><span class="s2">"min_occ_autore"</span><span class="p">]</span>   <span class="c1"># occorrenze minime per giudicare il segno in un autore</span>
@@ -10855,7 +10793,7 @@ Klassizismus: 45/50 concordano dentro goethe e schiller
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [45]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">conta</span><span class="p">(</span><span class="n">in_sd</span><span class="p">):</span>
@@ -10899,7 +10837,7 @@ Klassizismus: 45/50 concordano dentro goethe e schiller
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [46]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">([</span><span class="n">SEED</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
@@ -10971,7 +10909,7 @@ Divisione reale: 366 parole distintive.
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [47]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">candidate_ancora_distintive</span><span class="p">(</span><span class="n">maschera_opere</span><span class="p">,</span> <span class="o">**</span><span class="n">parametri</span><span class="p">):</span>
@@ -11059,7 +10997,7 @@ wolzogen          0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [48]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># carica il modello grande `de_core_news_lg`, che ha i vettori delle parole;</span>
@@ -11101,7 +11039,7 @@ wolzogen          0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
@@ -11226,7 +11164,7 @@ campo
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">if</span> <span class="n">campo_di</span><span class="p">:</span>
@@ -11288,7 +11226,7 @@ campo
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">mannwhitneyu</span>
@@ -11446,9 +11384,8 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
 <li>va nella stessa direzione dentro ogni autore condiviso.</li>
 </ol>
 <p><strong>Controlli di robustezza</strong> (sezioni 6b, 7a, 8c):
-4. concorda anche con i log-odds con prior informativo (|z| sopra soglia, segno atteso);
-5. concorda a pesi uguali per opera;
-6. stabile togliendo un autore alla volta.</p>
+4. concorda a pesi uguali per opera;
+5. stabile togliendo un autore alla volta.</p>
 <p><strong>Controlli non presenti in questa versione.</strong> Il codice prevede il controllo «presente anche con il modello più grande» solo se esiste la sezione 9, che manca: non viene applicato. Non ci sono i controlli «senza autori minori della Klassizismus», «senza opere brevi» e «stabile ai parametri»: i parametri <code>autori_minori_klassik</code>, <code>soglia_opere_brevi</code>, <code>soglia_stabilita</code> e <code>griglia</code> di <code>CFG</code> non sono usati. I test di permutazione (8a, 8b) sono riportati a parte e non entrano nel verdetto.</p>
 <p><strong>Verdetto per parola</strong></p>
 <ul>
@@ -11456,7 +11393,7 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
 <li><strong>B, solida ma sensibile</strong>: supera i controlli di base, ma non almeno uno di robustezza (la colonna <code>controlli falliti</code> dice quale);</li>
 <li><strong>C, fragile</strong>: non supera almeno un controllo di base.</li>
 </ul>
-<p>«Robusta» significa che la differenza non dipende da una singola opera, da un singolo autore o dalla misura statistica usata. <strong>Non</strong> significa che sia dovuta alla «corrente»: classe, periodo, autori e forma sono confusi (sezione 7c). Nel testo conviene scrivere «parola distintiva del sottocorpus SD / Klassizismus (periodo e corpus)».</p>
+<p>«Robusta» significa che la differenza non dipende da una singola opera o da un singolo autore. <strong>Non</strong> significa che sia dovuta alla «corrente»: classe, periodo, autori e forma sono confusi (sezione 7c). Nel testo conviene scrivere «parola distintiva del sottocorpus SD / Klassizismus (periodo e corpus)».</p>
 </div>
 </div>
 </div>
@@ -11465,7 +11402,7 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Permutazione per opera (serve per p_opere e casuali_opere)</span>
@@ -11473,15 +11410,11 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
 <span class="n">casuali_opere</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">conta</span><span class="p">(</span><span class="n">rng_o</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">opera_sd</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_PERM</span><span class="p">)])</span>
 <span class="n">p_opere</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">casuali_opere</span> <span class="o">&gt;=</span> <span class="n">reali</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">N_PERM</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 
-<span class="c1"># Controllo n. 4: la parola regge anche con i log-odds se il suo z, con il segno atteso, supera la soglia</span>
-<span class="n">controlli</span><span class="p">[</span><span class="s2">"regge log-odds"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">segno_atteso</span> <span class="o">*</span> <span class="n">controlli</span><span class="p">[</span><span class="s2">"z_logodds"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">Z_SOGLIA</span>
-
 <span class="c1"># Controlli di base (da superare tutti) e di robustezza: colonna -&gt; messaggio mostrato se fallisce</span>
 <span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"G2 &gt; Bonferroni"</span><span class="p">:</span> <span class="s2">"G² sotto Bonferroni"</span><span class="p">,</span>
         <span class="s2">"regge per opera"</span><span class="p">:</span> <span class="s2">"non regge per opera"</span><span class="p">,</span>
         <span class="s2">"concorda in ogni autore"</span><span class="p">:</span> <span class="s2">"si inverte in un autore"</span><span class="p">}</span>
-<span class="n">robustezza</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"regge log-odds"</span><span class="p">:</span> <span class="s2">"non regge con i log-odds"</span><span class="p">,</span>
-              <span class="s2">"concorda a pesi uguali"</span><span class="p">:</span> <span class="s2">"non concorda a pesi uguali per opera"</span><span class="p">,</span>
+<span class="n">robustezza</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"concorda a pesi uguali"</span><span class="p">:</span> <span class="s2">"non concorda a pesi uguali per opera"</span><span class="p">,</span>
               <span class="s2">"stabile senza ogni autore"</span><span class="p">:</span> <span class="s2">"instabile togliendo un autore"</span><span class="p">}</span>
 <span class="k">if</span> <span class="s2">"presente anche con il modello grande"</span> <span class="ow">in</span> <span class="n">controlli</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>    <span class="c1"># solo se esiste la sezione 9</span>
     <span class="n">robustezza</span><span class="p">[</span><span class="s2">"presente anche con il modello grande"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"assente con il modello grande"</span>
@@ -11519,7 +11452,7 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
 <span class="n">tabella_finale</span> <span class="o">=</span> <span class="p">(</span><span class="n">controlli</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">_g</span><span class="o">=</span><span class="n">controlli</span><span class="p">[</span><span class="s2">"G2"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">())</span>
                   <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"classe"</span><span class="p">,</span> <span class="s2">"verdetto"</span><span class="p">,</span> <span class="s2">"_g"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>
                   <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"_g"</span><span class="p">))</span>
-<span class="n">tabella_finale</span><span class="p">[[</span><span class="s2">"classe"</span><span class="p">,</span> <span class="s2">"verdetto"</span><span class="p">,</span> <span class="s2">"G2"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">,</span> <span class="s2">"z_logodds"</span><span class="p">,</span> <span class="s2">"r_opere"</span><span class="p">,</span> <span class="s2">"q_opere"</span><span class="p">]</span>
+<span class="n">tabella_finale</span><span class="p">[[</span><span class="s2">"classe"</span><span class="p">,</span> <span class="s2">"verdetto"</span><span class="p">,</span> <span class="s2">"G2"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">,</span> <span class="s2">"r_opere"</span><span class="p">,</span> <span class="s2">"q_opere"</span><span class="p">]</span>
                <span class="o">+</span> <span class="n">colonne_autori</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"controlli falliti"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -11537,21 +11470,21 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
    per opere:  p = 0.0010   (reale 366, casuali: media 46, massimo 126)
    per autori: p = 0.0010   (reale 366, casuali: media 95, massimo 346)
 
-SD: A = 23, B = 9, C = 18  (su 50)
-   A  robusta: herr, junge, kopf, kerl, mädchen, teufel, sagen, leute, kriegen, mädel, gesicht, schlafen, hund, narr, lachen, empfindung, herum, unglücklich, hübsch, freilich, wetter, laufen, lesen
-   B  solida ma sensibile: sehen (instabile togliendo un autore); familie (non regge con i log-odds); komödie (non regge con i log-odds); frauenzimmer (non regge con i log-odds); arbeiten (non regge con i log-odds); hals (instabile togliendo un autore); adieu (non regge con i log-odds); stund (non regge con i log-odds); bekommen (instabile togliendo un autore)
-   C  fragile: frau (non regge per opera); bruder (non regge per opera); liebe (non regge per opera; non concorda a pesi uguali per opera; instabile togliendo un autore); mama (non regge per opera; non regge con i log-odds); gnädig (non regge per opera); gräfin (non regge per opera; instabile togliendo un autore); papa (non regge per opera; non regge con i log-odds; instabile togliendo un autore); hauptmann (non regge per opera; instabile togliendo un autore); wissen (si inverte in un autore; instabile togliendo un autore); hofmeister (non regge per opera; non regge con i log-odds; instabile togliendo un autore); brav (non regge per opera; si inverte in un autore); brand (non regge per opera; instabile togliendo un autore); verlieben (non regge per opera; non regge con i log-odds); schreiben (non regge per opera; instabile togliendo un autore); ritter (non regge per opera; si inverte in un autore; instabile togliendo un autore); sapperment (non regge per opera; non regge con i log-odds; instabile togliendo un autore); dukat (non regge per opera; non regge con i log-odds; instabile togliendo un autore); jung (non regge per opera; instabile togliendo un autore)
+SD: A = 29, B = 3, C = 18  (su 50)
+   A  robusta: herr, junge, kopf, kerl, mädchen, teufel, sagen, leute, kriegen, mädel, gesicht, schlafen, hund, familie, narr, lachen, komödie, empfindung, herum, unglücklich, frauenzimmer, hübsch, freilich, wetter, arbeiten, adieu, laufen, stund, lesen
+   B  solida ma sensibile: sehen (instabile togliendo un autore); hals (instabile togliendo un autore); bekommen (instabile togliendo un autore)
+   C  fragile: frau (non regge per opera); bruder (non regge per opera); liebe (non regge per opera; non concorda a pesi uguali per opera; instabile togliendo un autore); mama (non regge per opera); gnädig (non regge per opera); gräfin (non regge per opera; instabile togliendo un autore); papa (non regge per opera; instabile togliendo un autore); hauptmann (non regge per opera; instabile togliendo un autore); wissen (si inverte in un autore; instabile togliendo un autore); hofmeister (non regge per opera; instabile togliendo un autore); brav (non regge per opera; si inverte in un autore); brand (non regge per opera; instabile togliendo un autore); verlieben (non regge per opera); schreiben (non regge per opera; instabile togliendo un autore); ritter (non regge per opera; si inverte in un autore; instabile togliendo un autore); sapperment (non regge per opera; instabile togliendo un autore); dukat (non regge per opera; instabile togliendo un autore); jung (non regge per opera; instabile togliendo un autore)
 
-Klassizismus: A = 35, B = 4, C = 11  (su 50)
-   A  robusta: volk, schnell, hoch, stets, haupt, nahen, frei, heer, glück, brust, fremd, edel, treu, geschick, vertrauen, vaterland, gunst, kühn, schweigen, pflicht, froh, folgen, senden, furcht, streng, neu, schmerz, sprechen, einst, zart, teuer, gesetz, rasch, fest, gleich
-   B  solida ma sensibile: feldherr (non regge con i log-odds); eigen (instabile togliendo un autore); scheinen (instabile togliendo un autore); hold (instabile togliendo un autore)
+Klassizismus: A = 36, B = 3, C = 11  (su 50)
+   A  robusta: volk, schnell, hoch, stets, haupt, feldherr, nahen, frei, heer, glück, brust, fremd, edel, treu, geschick, vertrauen, vaterland, gunst, kühn, schweigen, pflicht, froh, folgen, senden, furcht, streng, neu, schmerz, sprechen, einst, zart, teuer, gesetz, rasch, fest, gleich
+   B  solida ma sensibile: eigen (instabile togliendo un autore); scheinen (instabile togliendo un autore); hold (instabile togliendo un autore)
    C  fragile: königin (non regge per opera; si inverte in un autore; instabile togliendo un autore); könig (non regge per opera); götter (non regge per opera); kaiser (non regge per opera; si inverte in un autore; instabile togliendo un autore); fürstin (non regge per opera); feind (non regge per opera; si inverte in un autore; instabile togliendo un autore); reich (si inverte in un autore); königlich (non regge per opera; instabile togliendo un autore); land (non regge per opera; si inverte in un autore; instabile togliendo un autore); jungfrau (non regge per opera; instabile togliendo un autore); wort (non regge per opera)
 
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[52]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11575,7 +11508,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <th>verdetto</th>
 <th>G2</th>
 <th>log2_ratio</th>
-<th>z_logodds</th>
 <th>r_opere</th>
 <th>q_opere</th>
 <th>log2 goethe</th>
@@ -11590,7 +11522,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>A  robusta</td>
 <td>299.128</td>
 <td>1.285</td>
-<td>16.520</td>
 <td>0.679</td>
 <td>0.009</td>
 <td>1.535</td>
@@ -11603,7 +11534,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>A  robusta</td>
 <td>131.952</td>
 <td>4.268</td>
-<td>7.275</td>
 <td>0.558</td>
 <td>0.021</td>
 <td>3.209</td>
@@ -11616,7 +11546,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>A  robusta</td>
 <td>124.833</td>
 <td>2.091</td>
-<td>9.884</td>
 <td>0.813</td>
 <td>0.002</td>
 <td>1.604</td>
@@ -11629,7 +11558,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>A  robusta</td>
 <td>101.471</td>
 <td>3.049</td>
-<td>7.846</td>
 <td>0.816</td>
 <td>0.001</td>
 <td>1.459</td>
@@ -11642,7 +11570,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>A  robusta</td>
 <td>95.159</td>
 <td>1.697</td>
-<td>8.986</td>
 <td>0.658</td>
 <td>0.011</td>
 <td>1.214</td>
@@ -11660,7 +11587,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>...</td>
 <td>...</td>
 <td>...</td>
-<td>...</td>
 </tr>
 <tr>
 <th>reich</th>
@@ -11668,7 +11594,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>C  fragile</td>
 <td>-84.524</td>
 <td>-1.656</td>
-<td>-8.480</td>
 <td>-0.658</td>
 <td>0.012</td>
 <td>0.060</td>
@@ -11681,7 +11606,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>C  fragile</td>
 <td>-77.573</td>
 <td>-2.622</td>
-<td>-7.261</td>
 <td>-0.411</td>
 <td>0.103</td>
 <td>-0.900</td>
@@ -11694,7 +11618,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>C  fragile</td>
 <td>-75.391</td>
 <td>-1.281</td>
-<td>-8.265</td>
 <td>-0.387</td>
 <td>0.147</td>
 <td>0.211</td>
@@ -11707,7 +11630,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>C  fragile</td>
 <td>-63.691</td>
 <td>-4.115</td>
-<td>-5.081</td>
 <td>-0.382</td>
 <td>0.086</td>
 <td>-0.705</td>
@@ -11720,7 +11642,6 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <td>C  fragile</td>
 <td>-59.169</td>
 <td>-0.755</td>
-<td>-7.562</td>
 <td>-0.468</td>
 <td>0.075</td>
 <td>-0.620</td>
@@ -11729,7 +11650,7 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 </tr>
 </tbody>
 </table>
-<p>100 rows × 10 columns</p>
+<p>100 rows × 9 columns</p>
 </div>
 </div>
 </div>
@@ -11744,8 +11665,8 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9b.-Verbi-tipici-di-SD-e-Klassizismus">9b. Verbi tipici di SD e Klassizismus<a class="anchor-link" href="#9b.-Verbi-tipici-di-SD-e-Klassizismus">¶</a></h2><p>Finora le parole distintive sono state lette tutte insieme (nomi, aggettivi, verbi). Qui isoliamo i <strong>verbi</strong>.</p>
 <p><strong>Come si riconosce un verbo.</strong> spaCy assegna a ogni parola una parte del discorso. Un lemma conta come verbo se almeno <code>QUOTA_VERBO</code> (60%) delle sue occorrenze è taggato <code>VERB</code>. La colonna <code>quota_verbo</code> dice quanto è netto: 1,0 = sempre verbo; valori bassi indicano omonimie verbo/nome (<em>leben</em>, <em>folgen</em>, <em>wissen</em>) o errori del tagger sul tedesco del Settecento (un imperativo a inizio frase come <em>Sieh</em> viene spesso preso per un nome).</p>
-<p><strong>Come si sceglie.</strong> Gli stessi filtri e le stesse misure della sezione 6 (<code>MIN_COUNT</code>, <code>MIN_OPERE</code>, <code>MIN_LOG2</code>, G², log-odds), applicati ai soli verbi. Poiché i verbi sono una famiglia più piccola di tutto il lessico, la soglia di Bonferroni è calcolata sul numero di verbi testati (<code>G2_BONF_VERBI</code>).</p>
-<p><strong>Quattro controlli rapidi</strong> per ogni verbo (gli stessi della sezione 7 e 6b, senza rifare la sezione 8): regge per opera, concorda a pesi uguali per opera, concorda in ogni autore condiviso (Goethe, Schiller), regge anche con i log-odds. Il <code>verdetto</code> A/B/C della sezione 11 compare solo per i verbi che sono anche tra le prime <code>TOP_N</code> parole distintive.</p>
+<p><strong>Come si sceglie.</strong> Gli stessi filtri e le stesse misure della sezione 6 (<code>MIN_COUNT</code>, <code>MIN_OPERE</code>, <code>MIN_LOG2</code>, G²), applicati ai soli verbi. Poiché i verbi sono una famiglia più piccola di tutto il lessico, la soglia di Bonferroni è calcolata sul numero di verbi testati (<code>G2_BONF_VERBI</code>).</p>
+<p><strong>Tre controlli rapidi</strong> per ogni verbo (gli stessi della sezione 7 e 6b, senza rifare la sezione 8): regge per opera, concorda a pesi uguali per opera, concorda in ogni autore condiviso (Goethe, Schiller). Il <code>verdetto</code> A/B/C della sezione 11 compare solo per i verbi che sono anche tra le prime <code>TOP_N</code> parole distintive.</p>
 <p><strong>Attenzione: verbi ausiliari e modali.</strong> spaCy tagga <em>können, müssen, sollen, wollen, dürfen, mögen</em> come ausiliari (<code>AUX</code>) e l'analisi li toglie insieme a <em>sein, haben, werden</em>. Per non perdere un'informazione che per la Klassizismus potrebbe contare (<em>sollen</em>, <em>müssen</em>: dovere), la cella successiva li controlla a parte.</p>
 </div>
 </div>
@@ -11755,7 +11676,7 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">QUOTA_VERBO</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"verbi"</span><span class="p">][</span><span class="s2">"quota_verbo"</span><span class="p">]</span>      <span class="c1"># un lemma è un verbo se almeno questa quota delle sue occorrenze è taggata VERB</span>
@@ -11789,11 +11710,11 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 
 <span class="n">verbi_SD</span><span class="p">,</span> <span class="n">verbi_K</span> <span class="o">=</span> <span class="n">verbi_distintivi</span><span class="p">(</span><span class="s2">"SD"</span><span class="p">),</span> <span class="n">verbi_distintivi</span><span class="p">(</span><span class="s2">"Klassizismus"</span><span class="p">)</span>
 
-<span class="n">CONTROLLI_RAPIDI</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"regge per opera"</span><span class="p">,</span> <span class="s2">"concorda a pesi uguali"</span><span class="p">,</span> <span class="s2">"concorda in ogni autore"</span><span class="p">,</span> <span class="s2">"regge log-odds"</span><span class="p">]</span>
+<span class="n">CONTROLLI_RAPIDI</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"regge per opera"</span><span class="p">,</span> <span class="s2">"concorda a pesi uguali"</span><span class="p">,</span> <span class="s2">"concorda in ogni autore"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">controlli_rapidi</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">classe</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""I quattro controlli rapidi (come nelle sezioni 6b, 7a, 7b) per i verbi di una tabella."""</span>
+<span class="w">    </span><span class="sd">"""I tre controlli rapidi (come nelle sezioni 6b, 7a, 7b) per i verbi di una tabella."""</span>
     <span class="n">segno</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">classe</span> <span class="o">==</span> <span class="s2">"SD"</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
     <span class="n">parole</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
     <span class="n">px</span> <span class="o">=</span> <span class="n">freq</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">get_indexer</span><span class="p">(</span><span class="n">parole</span><span class="p">)</span>           <span class="c1"># posizione dei verbi nella matrice</span>
@@ -11820,16 +11741,13 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
         <span class="n">ok_aut</span> <span class="o">&amp;=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">l2</span><span class="p">)</span> <span class="o">*</span> <span class="n">segno</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">((</span><span class="n">cs</span> <span class="o">+</span> <span class="n">ck</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">MIN_OCC_AUTORE</span><span class="p">)</span>
     <span class="n">out</span><span class="p">[</span><span class="s2">"concorda in ogni autore"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ok_aut</span>
 
-    <span class="c1"># 4. regge con i log-odds</span>
-    <span class="n">out</span><span class="p">[</span><span class="s2">"regge log-odds"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">segno</span> <span class="o">*</span> <span class="n">tab</span><span class="p">[</span><span class="s2">"z_logodds"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">Z_SOGLIA</span>
-
-    <span class="n">out</span><span class="p">[</span><span class="s2">"controlli superati (su 4)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="n">CONTROLLI_RAPIDI</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"controlli superati (su 3)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="n">CONTROLLI_RAPIDI</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">tabella_verbi</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">classe</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Tabella completa dei verbi di una classe."""</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">tab</span><span class="p">[[</span><span class="s2">"conteggio_SD"</span><span class="p">,</span> <span class="s2">"conteggio_Klassizismus"</span><span class="p">,</span> <span class="s2">"f_SD x10k"</span><span class="p">,</span> <span class="s2">"f_Klassizismus x10k"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">,</span> <span class="s2">"G2"</span><span class="p">,</span> <span class="s2">"z_logodds"</span><span class="p">,</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">tab</span><span class="p">[[</span><span class="s2">"conteggio_SD"</span><span class="p">,</span> <span class="s2">"conteggio_Klassizismus"</span><span class="p">,</span> <span class="s2">"f_SD x10k"</span><span class="p">,</span> <span class="s2">"f_Klassizismus x10k"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">,</span> <span class="s2">"G2"</span><span class="p">,</span>
              <span class="s2">"opere_SD"</span><span class="p">,</span> <span class="s2">"opere_Klassizismus"</span><span class="p">,</span> <span class="s2">"quota_verbo"</span><span class="p">]]</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">controlli_rapidi</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">classe</span><span class="p">))</span>
     <span class="n">t</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"classe"</span><span class="p">,</span> <span class="n">classe</span><span class="p">)</span>
     <span class="n">t</span><span class="p">[</span><span class="s2">"verdetto"</span><span class="p">]</span> <span class="o">=</span> <span class="n">controlli</span><span class="p">[</span><span class="s2">"verdetto"</span><span class="p">]</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>     <span class="c1"># solo per i verbi tra le prime TOP_N parole distintive</span>
@@ -11842,9 +11760,9 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <span class="c1"># Riepilogo per classe</span>
 <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">classi</span><span class="p">:</span>
     <span class="n">t</span> <span class="o">=</span> <span class="n">tab_verbi</span><span class="p">[</span><span class="n">tab_verbi</span><span class="p">[</span><span class="s2">"classe"</span><span class="p">]</span> <span class="o">==</span> <span class="n">c</span><span class="p">]</span>
-    <span class="n">solidi</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="s2">"controlli superati (su 4)"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">]</span>
-    <span class="n">riserve</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="s2">"controlli superati (su 4)"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s2"> verbi distintivi, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">solidi</span><span class="p">)</span><span class="si">}</span><span class="s2"> superano tutti e 4 i controlli rapidi"</span><span class="p">)</span>
+    <span class="n">solidi</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="s2">"controlli superati (su 3)"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">]</span>
+    <span class="n">riserve</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="s2">"controlli superati (su 3)"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s2"> verbi distintivi, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">solidi</span><span class="p">)</span><span class="si">}</span><span class="s2"> superano tutti e 3 i controlli rapidi"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"   solidi:      "</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">solidi</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"nessuno"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"   con riserve: "</span><span class="p">,</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2"> (non: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">col</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">CONTROLLI_RAPIDI</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">col</span><span class="p">])</span><span class="si">}</span><span class="s2">)"</span>
                                        <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">riserve</span><span class="o">.</span><span class="n">iterrows</span><span class="p">())</span> <span class="ow">or</span> <span class="s2">"nessuno"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
@@ -11876,7 +11794,7 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Salvato:"</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">CARTELLA_OUT</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">BASE</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"verbi_distintivi.csv"</span><span class="p">)</span>
 
 <span class="n">tab_verbi</span><span class="p">[[</span><span class="s2">"classe"</span><span class="p">,</span> <span class="s2">"conteggio_SD"</span><span class="p">,</span> <span class="s2">"conteggio_Klassizismus"</span><span class="p">,</span> <span class="s2">"f_SD x10k"</span><span class="p">,</span> <span class="s2">"f_Klassizismus x10k"</span><span class="p">,</span> <span class="s2">"log2_ratio"</span><span class="p">,</span> <span class="s2">"G2"</span><span class="p">,</span>
-           <span class="s2">"controlli superati (su 4)"</span><span class="p">,</span> <span class="s2">"verdetto"</span><span class="p">,</span> <span class="s2">"quota_verbo"</span><span class="p">,</span> <span class="s2">"forme principali"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+           <span class="s2">"controlli superati (su 3)"</span><span class="p">,</span> <span class="s2">"verdetto"</span><span class="p">,</span> <span class="s2">"quota_verbo"</span><span class="p">,</span> <span class="s2">"forme principali"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -11892,13 +11810,13 @@ Klassizismus: A = 35, B = 4, C = 11  (su 50)
 <pre>9,759 lemmi su 33,579 sono verbi (quota VERB &gt;= 60%); 1,200 hanno almeno 10 occorrenze
 Soglia G² di Bonferroni per i soli verbi: 16.8  (per tutte le parole era 23.2)
 
-SD: 40 verbi distintivi, 17 superano tutti e 4 i controlli rapidi
-   solidi:       sagen, kriegen, sehen, schlafen, lachen, laufen, bekommen, lesen, küssen, bitten, beten, stecken, geben, verzeihen, ansehen, trinken, erzählen
-   con riserve:  wissen (non: concorda in ogni autore); arbeiten (non: regge log-odds); verlieben (non: regge per opera, regge log-odds); schreiben (non: regge per opera); essen (non: regge log-odds); ankommen (non: regge per opera, regge log-odds); heiraten (non: regge log-odds); weinen (non: regge per opera); antworten (non: regge log-odds); malen (non: regge per opera, regge log-odds); fressen (non: regge log-odds); umbringen (non: regge log-odds); anfangen (non: regge log-odds); abgeben (non: regge log-odds); nehmen (non: regge log-odds); ärgern (non: regge log-odds); jagen (non: regge per opera, regge log-odds); machen (non: concorda in ogni autore, regge log-odds); sitzen (non: regge per opera, regge log-odds); reisen (non: regge per opera, regge log-odds); sag (non: regge per opera, regge log-odds); bezahlen (non: regge per opera, regge log-odds); dörfen (non: regge log-odds) 
+SD: 40 verbi distintivi, 28 superano tutti e 3 i controlli rapidi
+   solidi:       sagen, kriegen, sehen, schlafen, lachen, arbeiten, laufen, bekommen, lesen, küssen, essen, bitten, beten, stecken, geben, verzeihen, ansehen, heiraten, trinken, erzählen, antworten, fressen, umbringen, anfangen, abgeben, nehmen, ärgern, dörfen
+   con riserve:  wissen (non: concorda in ogni autore); verlieben (non: regge per opera); schreiben (non: regge per opera); ankommen (non: regge per opera); weinen (non: regge per opera); malen (non: regge per opera); jagen (non: regge per opera); machen (non: concorda in ogni autore); sitzen (non: regge per opera); reisen (non: regge per opera); sag (non: regge per opera); bezahlen (non: regge per opera) 
 
-Klassizismus: 40 verbi distintivi, 29 superano tutti e 4 i controlli rapidi
-   solidi:       nahen, schweigen, folgen, senden, scheinen, sprechen, erscheinen, lösen, ziemen, zeigen, retten, ergreifen, wirken, bedürfen, beschützen, ehren, fassen, verbergen, bewegen, dringen, erfüllen, tragen, empfangen, drängen, streben, versöhnen, bereiten, vollenden, erheben
-   con riserve:  vereinen (non: regge log-odds); vollbringen (non: regge log-odds); verehren (non: regge log-odds); beglücken (non: regge log-odds); verkünden (non: regge log-odds); fordern (non: regge per opera); horchen (non: regge log-odds); fügen (non: regge log-odds); gebieten (non: regge log-odds); täuschen (non: regge log-odds); entbehren (non: regge log-odds) 
+Klassizismus: 40 verbi distintivi, 39 superano tutti e 3 i controlli rapidi
+   solidi:       nahen, schweigen, folgen, senden, scheinen, sprechen, erscheinen, lösen, ziemen, zeigen, retten, ergreifen, wirken, vereinen, bedürfen, beschützen, ehren, vollbringen, fassen, verehren, verbergen, beglücken, verkünden, bewegen, dringen, erfüllen, tragen, empfangen, drängen, streben, horchen, versöhnen, fügen, bereiten, vollenden, erheben, gebieten, täuschen, entbehren
+   con riserve:  fordern (non: regge per opera) 
 
 Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/nome o errori del tagger):
    vertrauen (31% verbo)
@@ -11919,7 +11837,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[53]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11946,7 +11864,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <th>f_Klassizismus x10k</th>
 <th>log2_ratio</th>
 <th>G2</th>
-<th>controlli superati (su 4)</th>
+<th>controlli superati (su 3)</th>
 <th>verdetto</th>
 <th>quota_verbo</th>
 <th>forme principali</th>
@@ -11962,7 +11880,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>9.26</td>
 <td>0.84</td>
 <td>81.22</td>
-<td>4</td>
+<td>3</td>
 <td>A  robusta</td>
 <td>1.00</td>
 <td>sagen (723), sage (148), sagst (91), sagten (23)</td>
@@ -11976,7 +11894,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>0.16</td>
 <td>3.69</td>
 <td>79.26</td>
-<td>4</td>
+<td>3</td>
 <td>A  robusta</td>
 <td>0.98</td>
 <td>kriegen (35), kriegt (27), kriegte (8), gekrie...</td>
@@ -11990,7 +11908,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>15.94</td>
 <td>0.64</td>
 <td>73.44</td>
-<td>4</td>
+<td>3</td>
 <td>B  solida ma sensibile</td>
 <td>0.87</td>
 <td>sehen (458), sieh (309), sieht (252), sehe (14...</td>
@@ -12004,7 +11922,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>0.73</td>
 <td>2.17</td>
 <td>68.84</td>
-<td>4</td>
+<td>3</td>
 <td>A  robusta</td>
 <td>0.97</td>
 <td>schlafen (97), schläft (42), geschlafen (12), ...</td>
@@ -12018,7 +11936,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>0.63</td>
 <td>2.19</td>
 <td>61.01</td>
-<td>4</td>
+<td>3</td>
 <td>A  robusta</td>
 <td>0.84</td>
 <td>lachen (87), lacht (27), lachte (12), lache (3...</td>
@@ -12046,7 +11964,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>1.36</td>
 <td>-2.61</td>
 <td>-35.44</td>
-<td>4</td>
+<td>3</td>
 <td></td>
 <td>0.93</td>
 <td>vollenden (30), vollendet (29), vollende (1)</td>
@@ -12060,7 +11978,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <td>2.17</td>
 <td>-1.81</td>
 <td>-35.22</td>
-<td>4</td>
+<td>3</td>
 <td></td>
 <td>0.99</td>
 <td>erheben (47), erhebt (34), erhoben (10), erheb...</td>
@@ -12120,7 +12038,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># verbi modali: tolti dall'analisi principale (spaCy li tagga AUX), controllati qui a parte</span>
@@ -12219,7 +12137,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[54]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -12367,7 +12285,7 @@ Parole distintive della sezione 6 che sono verbo solo in parte (omonimie verbo/n
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">FINESTRA</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"contesti"</span><span class="p">][</span><span class="s2">"finestra_coll"</span><span class="p">]</span>
@@ -12504,7 +12422,7 @@ KÖNIG   G² = -245.7  (tipica Klassizismus)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Schede di esempio: i primi tre verbi di ciascuna classe e "herr"</span>
@@ -12653,7 +12571,7 @@ HERR   G² = +299.1  (tipica SD)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [57]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Tabella con il contesto di tutte le parole distintive (sezione 6 + verbi della 11b)</span>
@@ -12716,7 +12634,7 @@ HERR   G² = +299.1  (tipica SD)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[57]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -12900,7 +12818,7 @@ HERR   G² = +299.1  (tipica SD)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [58]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Burrows' Delta: distanza di stile tra le opere, sui lemmi più frequenti del corpus.</span>
@@ -12983,7 +12901,7 @@ Quote in % di opere. La seconda colonna va confrontata con la terza (valore atte
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [59]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Dendrogramma delle opere: opere vicine = stile lessicale simile.</span>
@@ -13062,7 +12980,7 @@ Quote in % di opere. La seconda colonna va confrontata con la terza (valore atte
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [60]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">CARTELLA_OUT</span><span class="p">)</span>
