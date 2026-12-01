@@ -56,7 +56,7 @@ In `output/` ci sono le tabelle prodotte dal notebook: frequenze relative, parol
 
 ## Dati
 
-I testi sono file TEI scaricati da GerDraCor (https://dracor.org) il [data]. Le copie usate per l'analisi sono nelle cartelle `SD/` e `Klassizismus/`.
+I testi sono file TEI scaricati da GerDraCor (https://dracor.org) in Settembre 2026. Le copie usate per l'analisi sono nelle cartelle `SD/` e `Klassizismus/`.
 
 La codifica TEI di DraCor ha licenza [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Per le fonti digitali l'intestazione dei file indica:
 
