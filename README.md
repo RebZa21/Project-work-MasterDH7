@@ -31,10 +31,10 @@ Serve Python 3.9 (l'analisi è stata eseguita con la 3.9.6).
 2. Crea un ambiente virtuale e installa i pacchetti:
    ```bash
    python -m venv .venv
-   source .venv/bin/activate        
-   pip install -r requirements.txt
+   source .venv/bin/activate
+   pip install numpy==2.0.2 pandas==2.3.3 scipy==1.13.1 statsmodels==0.14.6 scikit-learn==1.6.1 matplotlib==3.9.4 lxml==6.1.3 openpyxl==3.1.5 spacy==3.8.7 click==8.1.8 jupyterlab==4.5.10
    ```
-3. Scarica i due modelli linguistici di spaCy (non sono in `requirements.txt`):
+3. Scarica i due modelli linguistici di spaCy:
    ```bash
    python -m spacy download de_core_news_sm
    python -m spacy download de_core_news_lg
@@ -58,15 +58,11 @@ In `output/` ci sono le tabelle prodotte dal notebook: frequenze relative, parol
 
 I testi sono file TEI scaricati da GerDraCor (https://dracor.org) in Settembre 2026. Le copie usate per l'analisi sono nelle cartelle `SD/` e `Klassizismus/`.
 
-La codifica TEI di DraCor ha licenza [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Per le fonti digitali l'intestazione dei file indica:
-
-- TextGrid Repository (39 file): [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/)
-- Deutsches Textarchiv (`collin-coriolan.xml`): [CC BY-NC 3.0 DE](https://creativecommons.org/licenses/by-nc/3.0/de/), solo uso non commerciale
-- `collin-balboa.xml` (Project Gutenberg), `seume-miltiades.xml` (Projekt Gutenberg-DE) e `wolzogen-der-leukadische-fels.xml` (Google Books): nessuna licenza ulteriore oltre alla CC0 di DraCor
+La codifica TEI di DraCor ha licenza [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). 
 
 ## Uso di strumenti di IA
 
-Il codice del notebook e le spiegazioni in Markdown sono stati sviluppati con l'assistenza di un modello di IA (Claude, Anthropic), usato anche come supporto per l'interpretazione dei risultati e la stesura dei testi. La domanda di ricerca e la scelta del corpus sono dell'autrice, che ha controllato i risultati.
+Il codice del notebook è stato sviluppato con l'assistenza di un modello di IA (Claude, Anthropic), usato anche come correttore del codice. La domanda di ricerca, la scelta del corpus, le interpretazioni, la scelta della metodologia sono dell'autrice.
 
 ## Licenza
 
