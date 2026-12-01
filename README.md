@@ -14,8 +14,7 @@ Project-work-MasterDH7/
 ├── output/         # CSV dei risultati
 ├── LICENSE
 ├── README.md
-├── bibliografia.md
-└── requirements.txt    pacchetti Python con le versioni usate
+└── bibliografia.md    
 ```
 
 I 43 file XML corrispondono a 39 opere nell'analisi: le tre parti del Wallenstein di Schiller (`wallensteins-lager`, `die-piccolomini`, `wallensteins-tod`) vengono fuse in un'unica opera e due testi brevi di Leisewitz (*Der Besuch um Mitternacht* e *Die Pfandung*, sotto i 1000 lemmi) vengono esclusi. Restano 20 opere dello Sturm und Drang e 19 del Klassizismus.
