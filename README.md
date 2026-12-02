@@ -52,7 +52,7 @@ La prima cella controlla le versioni dei pacchetti e stampa Â«Ambiente conformeÂ
 
 ## Risultati
 
-In `output/` ci sono le tabelle prodotte dal notebook: frequenze relative, parole distintive per sottocorpus, controlli di robustezza (per opera, per autore, permutazioni), verbi distintivi, contesti, campi semantici, distanze Delta di Burrows, e `config_usata.json` con i parametri dell'esecuzione.
+In `output/` ci sono le tabelle prodotte dal notebook: frequenze relative, parole distintive per sottocorpus, controlli di robustezza (per opera, per autore), verbi distintivi, contesti, campi semantici, distanze Delta di Burrows, e `config_usata.json` con i parametri dell'esecuzione.
 
 ## Dati
 
