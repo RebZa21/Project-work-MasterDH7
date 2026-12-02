@@ -1,6 +1,5 @@
 {
  "corpus": {
-  "base": "..",
   "sottocartelle": {
    "SD": "SD",
    "Klassizismus": "Klassizismus"
@@ -19,19 +18,11 @@
    "schlegel-alarcos": "schlegel-f",
    "maler-mueller-golo-und-genovefa": "maler-mueller",
    "maler-mueller-fausts-leben-dramatisiert": "maler-mueller"
-  },
-  "autori_minori_klassik": [
-   "collin",
-   "schlegel-aw",
-   "schlegel-f",
-   "seume",
-   "wolzogen"
-  ]
+  }
  },
  "nlp": {
   "modello": "de_core_news_sm",
-  "modello_confronto": "de_core_news_lg",
-  "confronta_modello": true
+  "modello_confronto": "de_core_news_lg"
  },
  "ortografia": {
   "_commento": "regole [vecchio, nuovo, modo]. 'sempre' = applicata sempre; 'se_attestata' = applicata solo se la parola di partenza non e' gia' tedesco moderno e la forma risultante esiste nel corpus o nel vocabolario del modello spaCy.",
@@ -101,31 +92,11 @@
   "min_count": 10,
   "min_opere": 3,
   "min_log2": 0.5,
-  "quota_opere_nomi": 0.2,
   "pseudo_pesi_uguali": 0.05,
-  "min_occ_autore": 5,
-  "soglia_opere_brevi": 2000,
-  "soglia_stabilita": 0.8
+  "min_occ_autore": 5
  },
  "robustezza": {
-  "seed": 42,
-  "n_perm": 1000,
-  "griglia": {
-   "min_count": [
-    5,
-    10,
-    20
-   ],
-   "min_opere": [
-    3,
-    5,
-    8
-   ],
-   "min_log2": [
-    0.5,
-    0.75
-   ]
-  }
+  "seed": 42
  },
  "campi": {
   "n_campi": 8,
@@ -138,7 +109,6 @@
  "contesti": {
   "finestra_coll": 3,
   "n_coll": 8,
-  "min_coll": 3,
   "n_esempi": 3,
   "larghezza_esempio": 70
  },
