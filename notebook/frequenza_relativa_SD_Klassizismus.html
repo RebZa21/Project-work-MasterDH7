@@ -7834,7 +7834,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -7881,144 +7881,84 @@ Ambiente conforme
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f9981841">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2a43c9d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="c1"># Parametri dell'analisi (formato JSON)</span>
+<span class="c1"># Parametri dell'analisi</span>
 <span class="c1"># - corpus: cartelle, soglia sotto cui un testo è un frammento (min_token_opera, in lemmi tenuti), opere da fondere, autori assegnati a mano</span>
 <span class="c1"># - nlp: modello spaCy dell'analisi e modello grande (vettori per i campi semantici)</span>
 <span class="c1"># - ortografia: regole [vecchio, nuovo, modo], eccezioni per 'th', correzioni manuali</span>
 <span class="c1"># - distintive: numero di parole per classe, filtri minimi, pseudo-conteggio per i pesi uguali, occorrenze minime per autore</span>
 <span class="c1"># - robustezza: seed dei sorteggi</span>
-<span class="c1"># - campi, verbi, contesti, asse: parametri delle sezioni 8, 10, 11 e del bootstrap</span>
-<span class="n">CFG</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="s1">'''</span>
-<span class="s1">{</span>
-<span class="s1"> "corpus": {</span>
-<span class="s1">  "sottocartelle": {</span>
-<span class="s1">   "SD": "SD",</span>
-<span class="s1">   "Klassizismus": "Klassizismus"</span>
-<span class="s1">  },</span>
-<span class="s1">  "cartella_out": "output",</span>
-<span class="s1">  "min_token_opera": 1000,</span>
-<span class="s1">  "unita": {</span>
-<span class="s1">   "schiller-wallenstein": [</span>
-<span class="s1">    "schiller-wallensteins-lager",</span>
-<span class="s1">    "schiller-die-piccolomini",</span>
-<span class="s1">    "schiller-wallensteins-tod"</span>
-<span class="s1">   ]</span>
-<span class="s1">  },</span>
-<span class="s1">  "autore_manuale": {</span>
-<span class="s1">   "schlegel-jon": "schlegel-aw",</span>
-<span class="s1">   "schlegel-alarcos": "schlegel-f",</span>
-<span class="s1">   "maler-mueller-golo-und-genovefa": "maler-mueller",</span>
-<span class="s1">   "maler-mueller-fausts-leben-dramatisiert": "maler-mueller"</span>
-<span class="s1">  }</span>
-<span class="s1"> },</span>
-<span class="s1"> "nlp": {</span>
-<span class="s1">  "modello": "de_core_news_sm",</span>
-<span class="s1">  "modello_confronto": "de_core_news_lg"</span>
-<span class="s1"> },</span>
-<span class="s1"> "ortografia": {</span>
-<span class="s1">  "_commento": "regole [vecchio, nuovo, modo]. 'sempre' = applicata sempre; 'se_attestata' = applicata solo se la parola di partenza non e' gia' tedesco moderno e la forma risultante esiste nel corpus o nel vocabolario del modello spaCy.",</span>
-<span class="s1">  "regole": [</span>
-<span class="s1">   [</span>
-<span class="s1">    "ey",</span>
-<span class="s1">    "ei",</span>
-<span class="s1">    "sempre"</span>
-<span class="s1">   ],</span>
-<span class="s1">   [</span>
-<span class="s1">    "th",</span>
-<span class="s1">    "t",</span>
-<span class="s1">    "se_attestata"</span>
-<span class="s1">   ],</span>
-<span class="s1">   [</span>
-<span class="s1">    "ay",</span>
-<span class="s1">    "ai",</span>
-<span class="s1">    "se_attestata"</span>
-<span class="s1">   ],</span>
-<span class="s1">   [</span>
-<span class="s1">    "ae",</span>
-<span class="s1">    "ä",</span>
-<span class="s1">    "se_attestata"</span>
-<span class="s1">   ],</span>
-<span class="s1">   [</span>
-<span class="s1">    "oe",</span>
-<span class="s1">    "ö",</span>
-<span class="s1">    "se_attestata"</span>
-<span class="s1">   ],</span>
-<span class="s1">   [</span>
-<span class="s1">    "ue",</span>
-<span class="s1">    "ü",</span>
-<span class="s1">    "se_attestata"</span>
-<span class="s1">   ],</span>
-<span class="s1">   [</span>
-<span class="s1">    "y",</span>
-<span class="s1">    "i",</span>
-<span class="s1">    "se_attestata"</span>
-<span class="s1">   ]</span>
-<span class="s1">  ],</span>
-<span class="s1">  "eccezioni_th": [</span>
-<span class="s1">   "thron",</span>
-<span class="s1">   "theater",</span>
-<span class="s1">   "thema",</span>
-<span class="s1">   "theor",</span>
-<span class="s1">   "rhyth",</span>
-<span class="s1">   "myth",</span>
-<span class="s1">   "apothek",</span>
-<span class="s1">   "athen",</span>
-<span class="s1">   "kathol",</span>
-<span class="s1">   "method",</span>
-<span class="s1">   "ethik",</span>
-<span class="s1">   "sympath"</span>
-<span class="s1">  ],</span>
-<span class="s1">  "manuale": {</span>
-<span class="s1">   "kömmt": "kommt",</span>
-<span class="s1">   "giebt": "gibt",</span>
-<span class="s1">   "gieb": "gib",</span>
-<span class="s1">   "aeltern": "eltern",</span>
-<span class="s1">   "itzt": "jetzt",</span>
-<span class="s1">   "itzo": "jetzt",</span>
-<span class="s1">   "izt": "jetzt"</span>
-<span class="s1">  }</span>
-<span class="s1"> },</span>
-<span class="s1"> "distintive": {</span>
-<span class="s1">  "top_n": 50,</span>
-<span class="s1">  "min_count": 10,</span>
-<span class="s1">  "min_opere": 3,</span>
-<span class="s1">  "min_log2": 0.5,</span>
-<span class="s1">  "pseudo_pesi_uguali": 0.05,</span>
-<span class="s1">  "min_occ_autore": 5</span>
-<span class="s1"> },</span>
-<span class="s1"> "robustezza": {</span>
-<span class="s1">  "seed": 42</span>
-<span class="s1"> },</span>
-<span class="s1"> "campi": {</span>
-<span class="s1">  "n_campi": 8,</span>
-<span class="s1">  "n_parole_campi": 300</span>
-<span class="s1"> },</span>
-<span class="s1"> "verbi": {</span>
-<span class="s1">  "quota_verbo": 0.6,</span>
-<span class="s1">  "top_n_verbi": 40</span>
-<span class="s1"> },</span>
-<span class="s1"> "contesti": {</span>
-<span class="s1">  "finestra_coll": 3,</span>
-<span class="s1">  "n_coll": 8,</span>
-<span class="s1">  "n_esempi": 3,</span>
-<span class="s1">  "larghezza_esempio": 70</span>
-<span class="s1"> },</span>
-<span class="s1"> "asse": {</span>
-<span class="s1">  "n_bootstrap": 2000</span>
-<span class="s1"> }</span>
-<span class="s1">}</span>
-<span class="s1">'''</span><span class="p">)</span>
+<span class="c1"># - campi, verbi, contesti: parametri delle sezioni 8, 10, 11</span>
+<span class="n">CFG</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"corpus"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"sottocartelle"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"SD"</span><span class="p">:</span> <span class="s2">"SD"</span><span class="p">,</span> <span class="s2">"Klassizismus"</span><span class="p">:</span> <span class="s2">"Klassizismus"</span><span class="p">},</span>
+        <span class="s2">"cartella_out"</span><span class="p">:</span> <span class="s2">"output"</span><span class="p">,</span>
+        <span class="s2">"min_token_opera"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span>
+        <span class="s2">"unita"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"schiller-wallenstein"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="s2">"schiller-wallensteins-lager"</span><span class="p">,</span>
+                <span class="s2">"schiller-die-piccolomini"</span><span class="p">,</span>
+                <span class="s2">"schiller-wallensteins-tod"</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">},</span>
+        <span class="s2">"autore_manuale"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"schlegel-jon"</span><span class="p">:</span> <span class="s2">"schlegel-aw"</span><span class="p">,</span>
+            <span class="s2">"schlegel-alarcos"</span><span class="p">:</span> <span class="s2">"schlegel-f"</span><span class="p">,</span>
+            <span class="s2">"maler-mueller-golo-und-genovefa"</span><span class="p">:</span> <span class="s2">"maler-mueller"</span><span class="p">,</span>
+            <span class="s2">"maler-mueller-fausts-leben-dramatisiert"</span><span class="p">:</span> <span class="s2">"maler-mueller"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+    <span class="s2">"nlp"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"modello"</span><span class="p">:</span> <span class="s2">"de_core_news_sm"</span><span class="p">,</span>
+        <span class="s2">"modello_confronto"</span><span class="p">:</span> <span class="s2">"de_core_news_lg"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"ortografia"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="c1"># regole [vecchio, nuovo, modo]. 'sempre' = applicata sempre; 'se_attestata' = applicata solo se la parola</span>
+        <span class="c1"># di partenza non e' gia' tedesco moderno e la forma risultante esiste nel corpus o nel vocabolario del modello spaCy.</span>
+        <span class="s2">"regole"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">[</span><span class="s2">"ey"</span><span class="p">,</span> <span class="s2">"ei"</span><span class="p">,</span> <span class="s2">"sempre"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"th"</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="s2">"se_attestata"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"ay"</span><span class="p">,</span> <span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"se_attestata"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"ae"</span><span class="p">,</span> <span class="s2">"ä"</span><span class="p">,</span> <span class="s2">"se_attestata"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"oe"</span><span class="p">,</span> <span class="s2">"ö"</span><span class="p">,</span> <span class="s2">"se_attestata"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"ue"</span><span class="p">,</span> <span class="s2">"ü"</span><span class="p">,</span> <span class="s2">"se_attestata"</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"i"</span><span class="p">,</span> <span class="s2">"se_attestata"</span><span class="p">],</span>
+        <span class="p">],</span>
+        <span class="s2">"eccezioni_th"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"thron"</span><span class="p">,</span> <span class="s2">"theater"</span><span class="p">,</span> <span class="s2">"thema"</span><span class="p">,</span> <span class="s2">"theor"</span><span class="p">,</span> <span class="s2">"rhyth"</span><span class="p">,</span> <span class="s2">"myth"</span><span class="p">,</span>
+                         <span class="s2">"apothek"</span><span class="p">,</span> <span class="s2">"athen"</span><span class="p">,</span> <span class="s2">"kathol"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="s2">"ethik"</span><span class="p">,</span> <span class="s2">"sympath"</span><span class="p">],</span>
+        <span class="s2">"manuale"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"kömmt"</span><span class="p">:</span> <span class="s2">"kommt"</span><span class="p">,</span> <span class="s2">"giebt"</span><span class="p">:</span> <span class="s2">"gibt"</span><span class="p">,</span> <span class="s2">"gieb"</span><span class="p">:</span> <span class="s2">"gib"</span><span class="p">,</span> <span class="s2">"aeltern"</span><span class="p">:</span> <span class="s2">"eltern"</span><span class="p">,</span>
+            <span class="s2">"itzt"</span><span class="p">:</span> <span class="s2">"jetzt"</span><span class="p">,</span> <span class="s2">"itzo"</span><span class="p">:</span> <span class="s2">"jetzt"</span><span class="p">,</span> <span class="s2">"izt"</span><span class="p">:</span> <span class="s2">"jetzt"</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">},</span>
+    <span class="s2">"distintive"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"top_n"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="s2">"min_count"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s2">"min_opere"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"min_log2"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+        <span class="s2">"pseudo_pesi_uguali"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span>
+        <span class="s2">"min_occ_autore"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"robustezza"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"seed"</span><span class="p">:</span> <span class="mi">42</span><span class="p">},</span>
+    <span class="s2">"campi"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"n_campi"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"n_parole_campi"</span><span class="p">:</span> <span class="mi">300</span><span class="p">},</span>
+    <span class="s2">"verbi"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"quota_verbo"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">,</span> <span class="s2">"top_n_verbi"</span><span class="p">:</span> <span class="mi">40</span><span class="p">},</span>
+    <span class="s2">"contesti"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"finestra_coll"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"n_coll"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="s2">"n_esempi"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"larghezza_esempio"</span><span class="p">:</span> <span class="mi">70</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
 
 <span class="c1"># Cartella principale dei dati: variabile d'ambiente GERDRACOR_BASE, altrimenti ricerca automatica</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">trova_radice</span><span class="p">():</span>
@@ -8058,21 +7998,7 @@ Ambiente conforme
 <span class="n">N_CAMPI</span>            <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"campi"</span><span class="p">][</span><span class="s2">"n_campi"</span><span class="p">]</span>             <span class="c1"># campi semantici (sezione 8)</span>
 
 <span class="n">Path</span><span class="p">(</span><span class="n">CARTELLA_OUT</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">CARTELLA_OUT</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"config_usata.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">CFG</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>1981</pre>
 </div>
 </div>
 </div>
@@ -8094,7 +8020,7 @@ Ambiente conforme
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -8183,14 +8109,6 @@ Ambiente conforme
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/Users/rebeccazani/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
-  warnings.warn(
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Fuse in un'unica opera: schiller-wallensteins-lager, schiller-die-piccolomini, schiller-wallensteins-tod &gt; schiller-wallenstein
 
@@ -8217,7 +8135,7 @@ Ambiente conforme
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
@@ -8533,7 +8451,7 @@ Opere nell'analisi: 39 {'SD': 20, 'Klassizismus': 19}
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Collocazioni: parole subito PRIMA e subito DOPO una parola cercata, per classe.</span>
@@ -8603,7 +8521,7 @@ Klassizismus: 490 occorrenze
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">classi</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"SD"</span><span class="p">,</span> <span class="s2">"Klassizismus"</span><span class="p">]</span>
@@ -8660,7 +8578,7 @@ Vocabolario: 33,579 lemmi
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[36]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8926,7 +8844,7 @@ Vocabolario: 33,579 lemmi
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">xlogy</span>
@@ -9019,7 +8937,7 @@ Parole distintive SD:
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9612,7 +9530,7 @@ Parole distintive SD:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">distintive_K</span> <span class="o">=</span> <span class="n">distintive</span><span class="p">(</span><span class="s2">"Klassizismus"</span><span class="p">)</span>
@@ -9636,7 +9554,7 @@ Parole distintive SD:
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[38]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10240,7 +10158,7 @@ Parole distintive SD:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Colore di ogni classe: rosso SD, blu Klassizismus</span>
@@ -10324,7 +10242,7 @@ Parole distintive SD:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">candidate</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">distintive_SD</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">distintive_K</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
@@ -10371,7 +10289,7 @@ Parole distintive SD:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">mannwhitneyu</span>
@@ -10448,7 +10366,7 @@ Klassizismus: 50/50 sopra Bonferroni, 40/50 reggono per opera, 50/50 concordano 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mostra_per_opera</span><span class="p">(</span><span class="n">parole</span><span class="p">):</span>
@@ -10512,7 +10430,7 @@ Klassizismus: 50/50 sopra Bonferroni, 40/50 reggono per opera, 50/50 concordano 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [43]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">MIN_OCC_AUTORE</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"distintive"</span><span class="p">][</span><span class="s2">"min_occ_autore"</span><span class="p">]</span>   <span class="c1"># occorrenze minime per giudicare il segno in un autore</span>
@@ -10604,7 +10522,7 @@ Klassizismus: 45/50 concordano dentro goethe e schiller
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [44]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">candidate_ancora_distintive</span><span class="p">(</span><span class="n">maschera_opere</span><span class="p">,</span> <span class="o">**</span><span class="n">parametri</span><span class="p">):</span>
@@ -10684,7 +10602,7 @@ wolzogen          0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [45]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
@@ -10809,7 +10727,7 @@ campo
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [46]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">if</span> <span class="n">campo_di</span><span class="p">:</span>
@@ -10860,7 +10778,7 @@ campo
 <li>il solo dramma valutato (<strong>leave-one-work-out</strong>): ottimistico, perché restano le altre opere dello stesso autore;</li>
 <li>tutte le opere del suo autore (<strong>leave-one-author-out</strong>): più severo, è la posizione riportata.</li>
 </ul>
-<p>Scala: 0 = media dei drammi Klassizismus, 1 = media dei drammi SD. L'<strong>AUC</strong> è la probabilità che un dramma SD abbia un punteggio più alto di uno Klassizismus (0,5 = caso, 1 = separazione perfetta); l'intervallo di confidenza si ottiene con bootstrap sugli autori.</p>
+<p>Scala: 0 = media dei drammi Klassizismus, 1 = media dei drammi SD. La soglia di classificazione è 0,5, a metà tra le due medie.</p>
 </div>
 </div>
 </div>
@@ -10869,7 +10787,7 @@ campo
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [47]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">mannwhitneyu</span>
@@ -10903,48 +10821,17 @@ campo
     <span class="k">return</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="o">~</span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="o">~</span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">auc_asse</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">maschera</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""AUC: probabilità che un dramma SD abbia punteggio più alto di uno Klassizismus (0,5 = caso, 1 = separazione perfetta)."""</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="nb">bool</span><span class="p">)</span> <span class="k">if</span> <span class="n">maschera</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">maschera</span>
-    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="n">opera_sd</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">opera_sd</span><span class="p">]</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-    <span class="k">return</span> <span class="n">mannwhitneyu</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">statistic</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
-
-
-<span class="c1"># Intervallo di confidenza al 95% dell'AUC ricampionando gli AUTORI (le opere dello stesso autore non sono indipendenti)</span>
-<span class="n">rng_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">([</span><span class="n">SEED</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
-<span class="n">autori_unici</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">autore_arr</span><span class="p">)</span>
-<span class="n">idx_per_autore</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">autore_arr</span> <span class="o">==</span> <span class="n">a</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">autori_unici</span><span class="p">}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">auc_bootstrap_autori</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
-    <span class="n">valori</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">B</span><span class="p">):</span>
-        <span class="n">scelti</span> <span class="o">=</span> <span class="n">rng_b</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">autori_unici</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">autori_unici</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">idx_per_autore</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">scelti</span><span class="p">])</span>
-        <span class="n">a_</span><span class="p">,</span> <span class="n">b_</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="n">opera_sd</span><span class="p">[</span><span class="n">idx</span><span class="p">]],</span> <span class="n">p</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="o">~</span><span class="n">opera_sd</span><span class="p">[</span><span class="n">idx</span><span class="p">]]</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a_</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">b_</span><span class="p">):</span>
-            <span class="n">valori</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mannwhitneyu</span><span class="p">(</span><span class="n">a_</span><span class="p">,</span> <span class="n">b_</span><span class="p">)</span><span class="o">.</span><span class="n">statistic</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a_</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">b_</span><span class="p">)))</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">valori</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
-
-
-<span class="n">N_BOOT</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"asse"</span><span class="p">][</span><span class="s2">"n_bootstrap"</span><span class="p">]</span>
-<span class="n">righe_auc</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="c1"># Accuratezza alla soglia 0,5 (a metà tra le medie delle due classi)</span>
 <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"leave-one-work-out (ottimistico)"</span><span class="p">,</span> <span class="n">punt_loo</span><span class="p">),</span> <span class="p">(</span><span class="s2">"leave-one-author-out"</span><span class="p">,</span> <span class="n">punt_loao</span><span class="p">)]:</span>
-    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">auc_bootstrap_autori</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">N_BOOT</span><span class="p">)</span>
-    <span class="n">righe_auc</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"valutazione"</span><span class="p">:</span> <span class="n">nome</span><span class="p">,</span> <span class="s2">"AUC"</span><span class="p">:</span> <span class="n">auc_asse</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="s2">"IC95 inf"</span><span class="p">:</span> <span class="n">lo</span><span class="p">,</span> <span class="s2">"IC95 sup"</span><span class="p">:</span> <span class="n">hi</span><span class="p">,</span>
-                      <span class="s2">"accuratezza (soglia 0,5)"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">su_scala</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="n">opera_sd</span><span class="p">))})</span>
+    <span class="n">giuste</span> <span class="o">=</span> <span class="p">(</span><span class="n">su_scala</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="n">opera_sd</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">giuste</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> drammi su </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">giuste</span><span class="p">)</span><span class="si">}</span><span class="s2"> nel gruppo giusto"</span><span class="p">)</span>
 
-<span class="c1"># Dentro gli autori presenti in entrambe le classi (Goethe e Schiller)</span>
+<span class="c1"># Dentro gli autori presenti in entrambe le classi (Goethe e Schiller): intervallo di posizione</span>
+<span class="n">pos_loao</span> <span class="o">=</span> <span class="n">su_scala</span><span class="p">(</span><span class="n">punt_loao</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">aut</span> <span class="ow">in</span> <span class="n">autori_condivisi</span><span class="p">:</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">autore_arr</span> <span class="o">==</span> <span class="n">aut</span>
-    <span class="n">righe_auc</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"valutazione"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"dentro </span><span class="si">{</span><span class="n">aut</span><span class="si">}</span><span class="s2"> (LOAO, </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">m</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">opera_sd</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> SD vs </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">m</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">~</span><span class="n">opera_sd</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> Klassizismus)"</span><span class="p">,</span>
-                      <span class="s2">"AUC"</span><span class="p">:</span> <span class="n">auc_asse</span><span class="p">(</span><span class="n">punt_loao</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="s2">"IC95 inf"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"IC95 sup"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
-                      <span class="s2">"accuratezza (soglia 0,5)"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">})</span>
-
-<span class="n">auc_tab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">righe_auc</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"valutazione"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">auc_tab</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">col</span><span class="p">:</span> <span class="n">col</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="s2">"–"</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">aut</span><span class="si">}</span><span class="s2">: SD </span><span class="si">{</span><span class="n">pos_loao</span><span class="p">[</span><span class="n">m</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">pos_loao</span><span class="p">[</span><span class="n">m</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">; "</span>
+          <span class="sa">f</span><span class="s2">"Klassizismus </span><span class="si">{</span><span class="n">pos_loao</span><span class="p">[</span><span class="n">m</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">~</span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">pos_loao</span><span class="p">[</span><span class="n">m</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">~</span><span class="n">opera_sd</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Posizione di ogni opera sulla scala (nelle due valutazioni); quella riportata è la più severa (LOAO)</span>
 <span class="n">asse</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"classe"</span><span class="p">:</span> <span class="p">[</span><span class="n">classe_di</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">opere</span><span class="p">],</span> <span class="s2">"autore"</span><span class="p">:</span> <span class="n">autore_arr</span><span class="p">,</span>
@@ -10986,12 +10873,10 @@ campo
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>                                                  AUC IC95 inf IC95 sup accuratezza (soglia 0,5)
-valutazione                                                                                     
-leave-one-work-out (ottimistico)                0.995    0.968    1.000                    0.923
-leave-one-author-out                            0.984    0.958    1.000                    0.923
-dentro goethe (LOAO, 4 SD vs 6 Klassizismus)    0.958        –        –                        –
-dentro schiller (LOAO, 3 SD vs 6 Klassizismus)  1.000        –        –                        –
+<pre>leave-one-work-out (ottimistico): 36 drammi su 39 nel gruppo giusto
+leave-one-author-out: 36 drammi su 39 nel gruppo giusto
+goethe: SD 0.62–1.13; Klassizismus -0.37–0.86
+schiller: SD 0.81–1.01; Klassizismus -0.24–0.51
 
 Posizione (LOAO): 0 = come la media dei drammi Klassizismus, 1 = come la media dei drammi SD
               count  mean   std   min   max
@@ -11045,7 +10930,7 @@ Drammi Klassizismus più vicini allo SD: goethe-faust-eine-tragoedie (0.86), goe
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [48]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Controlli di base (da superare tutti) e di robustezza: colonna -&gt; messaggio mostrato se fallisce</span>
@@ -11111,7 +10996,7 @@ Klassizismus: A = 36, B = 3, C = 11  (su 50)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[48]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11301,7 +11186,7 @@ Klassizismus: A = 36, B = 3, C = 11  (su 50)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">QUOTA_VERBO</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"verbi"</span><span class="p">][</span><span class="s2">"quota_verbo"</span><span class="p">]</span>      <span class="c1"># un lemma è un verbo se almeno questa quota delle sue occorrenze è taggata VERB</span>
@@ -11462,7 +11347,7 @@ Parole distintive della sezione 5 che sono verbo solo in parte (omonimie verbo/n
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[49]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11663,7 +11548,7 @@ Parole distintive della sezione 5 che sono verbo solo in parte (omonimie verbo/n
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Verbi modali: spaCy li tagga AUX, quindi si contano a parte le forme nel testo (anche con grafie antiche).</span>
@@ -11724,7 +11609,7 @@ Parole distintive della sezione 5 che sono verbo solo in parte (omonimie verbo/n
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[20]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[50]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11869,7 +11754,7 @@ Parole distintive della sezione 5 che sono verbo solo in parte (omonimie verbo/n
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">FINESTRA</span> <span class="o">=</span> <span class="n">CFG</span><span class="p">[</span><span class="s2">"contesti"</span><span class="p">][</span><span class="s2">"finestra_coll"</span><span class="p">]</span>
@@ -12005,7 +11890,7 @@ KÖNIG   G² = -245.7  (tipica Klassizismus)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Schede di esempio: i primi tre verbi di ciascuna classe e "herr"</span>
@@ -12154,7 +12039,7 @@ HERR   G² = +299.1  (tipica SD)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Tabella con il contesto di tutte le parole distintive (sezione 5 + verbi della sezione 10)</span>
@@ -12217,7 +12102,7 @@ HERR   G² = +299.1  (tipica SD)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[53]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -12399,7 +12284,7 @@ HERR   G² = +299.1  (tipica SD)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Burrows' Delta: distanza di stile tra le opere, sui lemmi più frequenti del corpus.</span>
@@ -12482,7 +12367,7 @@ Quote in % di opere. La seconda colonna va confrontata con la terza (valore atte
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Dendrogramma delle opere: opere vicine = stile lessicale simile.</span>
@@ -12561,7 +12446,7 @@ Quote in % di opere. La seconda colonna va confrontata con la terza (valore atte
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">CARTELLA_OUT</span><span class="p">)</span>
@@ -12585,7 +12470,6 @@ Quote in % di opere. La seconda colonna va confrontata con la terza (valore atte
 <span class="n">salva</span><span class="p">(</span><span class="s2">"leave_one_author_out.csv"</span><span class="p">,</span>            <span class="k">lambda</span><span class="p">:</span> <span class="n">LOAO</span><span class="p">)</span>
 <span class="n">salva</span><span class="p">(</span><span class="s2">"posizione_drammi_asse_lessicale.csv"</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">asse</span><span class="p">)</span>
 <span class="n">salva</span><span class="p">(</span><span class="s2">"lemmi_riparati.csv"</span><span class="p">,</span>                  <span class="k">lambda</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">RIPARA</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"forma_piena"</span><span class="p">))</span>
-<span class="n">salva</span><span class="p">(</span><span class="s2">"asse_lessicale_auc.csv"</span><span class="p">,</span>              <span class="k">lambda</span><span class="p">:</span> <span class="n">auc_tab</span><span class="p">)</span>
 <span class="n">salva</span><span class="p">(</span><span class="s2">"normalizzazioni_ortografiche.csv"</span><span class="p">,</span>    <span class="k">lambda</span><span class="p">:</span> <span class="n">audit_orto</span><span class="p">,</span> <span class="n">indice</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">salva</span><span class="p">(</span><span class="s2">"delta_distanze.csv"</span><span class="p">,</span>                  <span class="k">lambda</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">DELTA</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">opere</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">opere</span><span class="p">))</span>
 <span class="n">salva</span><span class="p">(</span><span class="s2">"delta_controllo.csv"</span><span class="p">,</span>                 <span class="k">lambda</span><span class="p">:</span> <span class="n">delta_controllo</span><span class="p">)</span>
@@ -12610,7 +12494,7 @@ Quote in % di opere. La seconda colonna va confrontata con la terza (valore atte
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Salvati 14 file in output
+<pre>Salvati 13 file in output
 </pre>
 </div>
 </div>
