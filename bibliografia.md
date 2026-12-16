@@ -4,8 +4,6 @@
 
 DraCor. *Bibliography: Research Using DraCor*. <https://dracor.org/doc/research> (consultato 30 Settembre 2026).
 
-Fischer, Frank, Ingo Börner, Mathias Göbel, Angelika Hechtl, Christopher Kittel, Carsten Milling e Peer Trilcke (2019). «Programmable Corpora: Introducing DraCor, an Infrastructure for the Research on European Drama». In *Digital Humanities 2019: Book of Abstracts*. Utrecht: Utrecht University. <https://doi.org/10.5281/zenodo.4284002>.
-
 GerDraCor. *German Drama Corpus*. Drama Corpora Project. <https://dracor.org/ger> (licenza CC0, consultato nel 2026). Edizioni TEI dei 43 file utilizzati, tra cui goethe-iphigenie-auf-tauris e lenz-der-hofmeister.
 
 ## Studi storico-letterari
@@ -83,8 +81,6 @@ Kilgarriff, Adam (2001). «Comparing Corpora». *International Journal of Corpus
 Krautter, Benjamin e Janis Pagel (2024). «The Schemer in German Drama: Identification and Quantitative Characterization». In Andresen e Reiter 2024, 123-147.
 
 Mildenberger, Thoralf (2023). «Assessing Keyness Using Permutation Tests». arXiv:2308.13383v1. <https://arxiv.org/abs/2308.13383>.
-
-Moretti, Franco (2013). *Distant Reading*. London: Verso.
 
 Pagel, Janis e Nils Reiter (2020). «GerDraCor-Coref: A Coreference Corpus for Dramatic Texts in German». In *Proceedings of the 12th Language Resources and Evaluation Conference (LREC 2020)*. Marseille: ELRA. <https://aclanthology.org/2020.lrec-1.7>.
 
